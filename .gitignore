@@ -1,0 +1,9 @@
+*.olean*
+*.ilean
+*.ir
+__pycache__/
+.lake/
+*.log
+paper/jmlr2e.sty
+paper/.jmlr-*/
+.venv/

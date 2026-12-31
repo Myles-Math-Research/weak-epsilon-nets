@@ -1,0 +1,636 @@
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\hypersetup{pdftitle={Projecting Quadratic Witnesses for Weak Epsilon-Nets},pdfauthor={}}
+\ShortHeadings{Projecting Quadratic Witnesses for Weak Epsilon-Nets}{}
+\firstpageno{1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\HD}{\mathrm{HD}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dd}{D_s}
+\newcommand{\aaS}{\alpha_s}
+\newcommand{\eps}{\varepsilon}
+
+\begin{document}
+\title{Projecting Quadratic Witnesses for Weak Epsilon-Nets}
+\author{}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+A weak $\eps$-net must meet every convex set containing an $\eps$ fraction
+of a given point set. Its points can lie anywhere. We show that in
+dimension $\binom{s+2}{2}$ some inputs require
+$\Omega_s(\eps^{-(s+2)/2})$ points for every fixed positive integer $s$.
+The exponent follows by projecting the finite witnesses of Bhore, Browne
+and Zheng. Their lift uses $s-1$ more dimensions, yet each witness lies
+in a flat of dimension at most $\binom{s+2}{2}-1$. A generic projection
+limits how many distinct original points a single piercing point can
+represent. We give an elementary proof with integer coefficients and
+a self-contained construction using second moments. In dimension six,
+charging a point according to the dimension of its supporting flat
+gives the explicit lower bound $\eps^{-2}/15-\eps^{-1}$. We also determine
+the order of the largest piercing number in a range where both the
+fractional budget and the number of sets are prescribed.
+\end{abstract}
+\begin{keywords}
+weak epsilon-nets, convex sets, piercing numbers, generic projections, discrete geometry
+\end{keywords}
+
+\section{Introduction}
+
+A family of large convex sets may be difficult to pierce even if the
+piercing points need not belong to the input. One way to produce such
+families is to lift a grid so that many subsets on each of its rich
+hyperplanes yield hard convex hulls. The difficulty in reducing the
+dimension is that hulls can acquire new intersections. For piercing,
+it suffices to bound the number of distinct original points that can
+account for a single piercing point.
+
+Let $r=1/\eps\ge1$ be real. For a nonempty finite $P\subset\R^d$, call
+a convex set $C$ \emph{heavy} if $r|C\cap P|\ge |P|$. A weak $1/r$-net
+is a finite $N\subset\R^d$ meeting every heavy convex set.
+Write $f_d(r)$ for the supremum over $P$ of the minimum size of such
+an $N$. Closed convex sets give the same problem. Each heavy set
+contains the convex hull of the input points it contains. For a finite
+family $\cF$ of nonempty sets, denote the minimum number of points
+meeting every member by $\tau(\cF)$.
+
+\begin{theorem}\label{thm:main}
+For every fixed integer $s\ge1$, put $\dd=\binom{s+2}{2}$ and
+$\aaS=(s+2)/2$. Then
+\[
+ f_{\dd}(r)=\Omega_s(r^{\aaS}) .
+\]
+The inputs can have integer coordinates of size polynomial in $r$ for
+fixed $s$. In particular, $f_6(r)\ge r^2/15-r$ for every real $r\ge2$.
+\end{theorem}
+
+\citet[Theorems 1 and 4]{bbz} obtained exponent $\aaS$ in dimension
+$\dd+s-1$. Their grid and quadratic lift provide the starting point
+for both arguments below. Section~\ref{sec:transfer} gives a short
+deduction of the exponent using their finite family. The key observation
+is that the restrictions of the lift to the supporting hyperplanes use
+only $\dd$ monomials, counting the constant. This information would be
+lost if we used only a lower bound for the function $f_{\dd+s-1}$.
+Sections~\ref{sec:integer} and~\ref{sec:six} give the independent
+integer construction and the quantitative refinement.
+
+Embedding a hard configuration in a larger space preserves its lower
+bound, since the same witness hulls still lie in the original subspace.
+For $d\ge3$, the exponents given by the two dimension thresholds are
+\[
+ \gamma_{\rm BBZ}(d)=\frac12\left\lfloor\frac{\sqrt{8d+25}-1}{2}\right\rfloor,
+ \qquad
+ \gamma(d)=\frac12\left\lfloor\frac{\sqrt{8d+1}+1}{2}\right\rfloor .
+\]
+Indeed, maximize $s$ with the corresponding threshold at most $d$.
+The gain is $1/2$ precisely on the intervals
+$[\dd,\dd+s-2]$ for $s\ge2$. The first three are $\{6\}$, $\{10,11\}$
+and $\{15,16,17\}$. Both exponents grow as $\sqrt{d/2}+O(1)$.
+In dimension six the comparison is between $3/2$ and $2$.
+The upper bounds of \citet{rubin} leave a substantial gap. We do not
+determine the optimal exponent or the least dimension admitting a
+quadratic lower bound.
+
+\section{Projecting a finite family}\label{sec:transfer}
+
+Fix $d\ge1$. Let $F_1,\ldots,F_m$ be affine flats in $\R^b$ of dimensions
+$k_j<d$. For a point lying on several flats, we may choose any one
+of them when applying the following estimate.
+
+\begin{lemma}\label{lem:projection}
+Given a finite set $P\subset\R^b$ of size $n$, there is a linear map
+$A:\R^b\to\R^d$ injective on $P$ such that, whenever $x_1,\ldots,x_t$
+are distinct, $x_i\in F_{j_i}$, and $Ax_1=\cdots=Ax_t$, one has
+\begin{equation}\label{eq:capacity}
+ \sum_{i=1}^t (d-k_{j_i})\le d .
+\end{equation}
+The indices $j_i$ may repeat. The property holds on a nonempty
+Zariski open set of maps. One may choose integer entries in $[0,H]$, where
+\[
+ H=\binom n2+\sum_{t=1}^{d+1}td\,m^t .
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to consider $t\le d+1$, since each summand is positive.
+Fix an ordered tuple of flats, and write their parametrizations as
+$p_i+V_i u_i$, where $u_i\in\R^{k_{j_i}}$. Introduce one scalar $c$
+and one common $y\in\R^d$. Consider the matrix of the linear system
+\begin{equation}\label{eq:system}
+ M(A)(c,u_1,\ldots,u_t,y)
+    =\big(A(c p_i+V_i u_i)-y\big)_{i=1}^t .
+\end{equation}
+Choose $A$ maximizing the rank of every such matrix simultaneously.
+For each tuple, one minor attaining its maximum rank gives a nonzero
+polynomial of degree at most $td$. For each pair of different input
+points add the first coordinate of their image difference as a linear
+factor. The product is nonzero of degree at most $H$. Successive
+univariate interpolation shows that it cannot vanish throughout
+$\{0,\ldots,H\}^{d b}$. This proves the asserted genericity and height
+once we show that these choices work.
+
+Suppose the inequality fails for a collision. The vector
+$z=(1,u_1,\ldots,u_t,y)$ giving the collision belongs to $\ker M(A)$.
+The number $td$ of rows is at least the number
+$1+\sum_i k_{j_i}+d$ of columns. Thus the rows are dependent.
+Take a nonzero relation of minimal support among individual rows and
+group its coefficients into blocks $b_i\in\R^d$. It satisfies
+\[
+ \sum_i b_i=0,\qquad b_i^{\mathsf T} A V_i=0\quad\text{for every }i .
+\]
+For every matrix $B$ of the same shape as $A$, maximal rank implies
+\begin{equation}\label{eq:tangent}
+ \sum_i b_i^{\mathsf T} Bx_i=0 .
+\end{equation}
+Indeed, by fixed invertible row and column operations put $M(A)$
+in the form $\operatorname{diag}(I_\rho,0)$, allowing rectangular
+blocks. In the transformed $M(A+t'B)$ the coefficient of $t'$ in
+each minor bordering $I_\rho$ is the corresponding entry of the
+lower right derivative block. All these minors vanish identically.
+Consequently the derivative pairs every left null vector with every
+right null vector to zero. Apply this to the chosen relation and $z$.
+
+Taking $B=u\ell$ for a column $u$ and a linear functional $\ell$ gives
+$\sum_i\ell(x_i)b_i=0$. The blocks $\ell(x_i)b_i$ therefore give
+another relation. The $u_i$ columns still vanish separately and the
+$c$ column follows by evaluation at $z$, where $c=1$.
+Choose a nonzero block $b_j$ and subtract $\ell(x_j)$ times the original
+relation. Minimality forces the result to vanish. Since linear functionals
+separate different $x_i$, only $b_j$ can be nonzero. This contradicts
+$\sum_i b_i=0$.
+\end{proof}
+
+The unweighted multiplicity bound is also a consequence of classical
+generic projection theory \citep{mather,ichiki}. For clarity, when $b>d$,
+extend the flats to dimension $d-1$. Cover tuples of $d+1$ distinct
+points by countably many choices of pairwise disjoint rational open
+balls with a prescribed flat in each. The union of those open flat
+patches is a smooth embedded manifold. In the first multijet space,
+requiring all values to agree gives an invariant submanifold over
+the one-block diagonal. With sources and values fixed, the derivatives
+are unrestricted, so the vertical tangent space is the full module.
+These are the modularity conditions in \citet[Definition 1]{ichiki}.
+By the projection theorem stated there as Theorem~1, almost every
+linear map is transverse to this condition. Its codimension $d^2$
+exceeds the source dimension $(d+1)(d-1)$, so the inverse image is
+empty. Take the countable union of the exceptional null sets.
+When $b\le d$, an injection suffices. The elementary argument above
+also handles mixed dimensions and keeps the affine normalization fixed.
+
+\begin{corollary}\label{cor:transfer}
+Suppose each member of a finite family $\cF$ of heavy convex sets
+on $P$ lies in a flat of dimension less than $d$. For a map as in
+Lemma~\ref{lem:projection} applied to those flats, each $AC$ is
+heavy on $AP$, and
+\[
+ \tau(\{AC:C\in\cF\})\ge \tau(\cF)/d .
+\]
+\end{corollary}
+\begin{proof}
+Injectivity on $P$ preserves the input size and all required
+incidences. Replace each piercing point $y$ by the points of
+$A^{-1}(y)$ in the union of the original flats. There are at most
+$d$ distinct points there, and every pierced image has an original
+member containing a replacement. This argument allows arbitrarily
+many flats through the same original point.
+\end{proof}
+
+\paragraph{Short deduction from the earlier grid.}
+For even $q$, \citet[Section 3, Lemma 2 and the count preceding
+Theorem 4]{bbz} use $q^{s+2}$ graphs over a grid of size $q^s$.
+Their family consists of the hulls of every half of each lifted graph,
+at $r=2(s+1)q^2$. Their replacement bound of $4q^s$ per point and
+the required $q^s/2+1$ replacements per graph give
+$\tau\ge q^{s+2}/8+q^2/4$ for this very family. The count uses only
+piercing these hulls. On each graph all coordinates of their lift
+are polynomials of degree at most two in $s$ variables, since the
+height is affine. The $\dd$ monomials include the constant, so each
+graph lies in an affine flat of dimension at most $\dd-1$.
+Corollary~\ref{cor:transfer} with $d=\dd$ gives the desired lower bound.
+For general large $r$ take the largest even $q$ with $2(s+1)q^2\le r$.
+
+\section{An integer construction from second moments}\label{sec:integer}
+
+We now prove the exponent without using any external piercing or
+projection theorem. Write $[q]=\{0,\ldots,q-1\}$, $W=[q]^s$ and
+$u=q^s$. Start with the grid
+\[
+ P_0=W\times[(s+1)q^2],\qquad
+ \cH=W\times[q^2],\qquad h(x)=b+a\cdot x \quad (h=(a,b)\in\cH).
+\]
+All graph points belong to $P_0$. Lift $(x,y)$ to
+$M(x,y)=pp^{\mathsf T}$, with $p=(1,x,y)^{\mathsf T}$.
+The first row recovers $(x,y)$. Let $P$ be the lifted grid and write
+$M_h(x)=M(x,h(x))$. Put
+\[
+ C(h,S)=\conv\{M_h(x):x\in S\}\qquad(S\subseteq W).
+\]
+For each $h$ the entire lifted graph lies in a flat of dimension at
+most $\dd-1$ by the same monomial count. We keep all the entries
+of the matrix until the final projection. This lets a positive
+semidefinite quadratic form identify a common support.
+
+\begin{lemma}\label{lem:marks}
+Each matrix $X$ can be assigned at most $u$ pairs $(h,x)\in\cH\times W$
+so that if $X\in C(h,S)$ then some assigned pair has label $h$ and
+$x\in S$. This holds also for subsets of the graphs and for any choice
+of intercepts, with slopes and base points in the same product box.
+\end{lemma}
+\begin{proof}
+Use the normal $n_h=(b,a,-1)^{\mathsf T}$ and put
+\[
+ L_X=\{h:n_h^{\mathsf T}Xn_h=0\},\qquad
+ T_X=\{x\in W:h(x)=g(x)\text{ for all }h,g\in L_X\}.
+\]
+Assign $L_X\times T_X$. If $X\in C(h,S)$, write
+$X=\sum_j\lambda_j p_jp_j^{\mathsf T}$ with positive coefficients
+summing to one and base points in $S$ on graph $h$. For every vector $v$,
+\[
+ v^{\mathsf T}Xv=\sum_j\lambda_j(v^{\mathsf T}p_j)^2 .
+\]
+Thus $h\in L_X$, and every normal indexed by $L_X$ annihilates all
+the $p_j$. Equivalently, the column space of $X$ is the span of these
+vectors $p_j$ for any such representation. In particular, $S$ meets $T_X$.
+
+To count the pairs, suppose both factors are nonempty. Choose an
+inclusion-minimal set $J$ of coordinates separating the points of $T_X$.
+For slopes $a,a'$ of labels in $L_X$ and $x,x'\in T_X$ we have
+$(a-a')\cdot(x-x')=0$. If the slopes agree outside $J$, then for
+each $i\in J$ choose two points of $T_X$ agreeing on $J\setminus\{i\}$
+and differing at $i$. Orthogonality gives $a_i=a'_i$. Now agreement
+at any one point fixes the intercept. Consequently the map
+\[
+ ((a,b),x)\longmapsto (x|_J,a|_{J^c})
+\]
+is injective into a box of size $u$. The argument uses only that
+mixing the indicated coordinates stays in the box.
+\end{proof}
+
+\begin{proposition}\label{prop:grid}
+For integers $s,q\ge1$ and real $r\ge 2(s+1)q^2$, there is a projected
+integer input of $(s+1)q^{s+2}$ points in $\R^{\dd}$ on which every
+weak $1/r$-net $N$ satisfies
+\[
+ |N|\ \ge
+ \frac{q^{s+2}(\lfloor u/2\rfloor+1)}{\dd u}
+ \ \ge\ \frac{q^{s+2}}{2\dd}.
+\]
+The same lower bound holds for piercing a family of at most
+$q^{s+2}2^u$ heavy polytopes on that input.
+\end{proposition}
+\begin{proof}
+Use all $C(h,S)$ with $|S|\ge u/2$. Each is heavy. For every label,
+a piercing set must collectively mark at least $\lfloor u/2\rfloor+1$
+base points. Otherwise the unmarked points contain a qualifying $S$,
+contrary to Lemma~\ref{lem:marks}. Sum over the labels and divide
+by $u$ for the cost per original point. Corollary~\ref{cor:transfer}
+costs at most a further factor $\dd$. Only one flat per graph is
+needed, so Lemma~\ref{lem:projection} gives polynomial height for
+fixed $s$, even though the family of hulls may be exponentially large.
+\end{proof}
+
+Taking $q=\lfloor\sqrt{r/(2(s+1))}\rfloor$ proves the exponent in
+Theorem~\ref{thm:main} for all real $r\ge2(s+1)$, since
+$r\le 8(s+1)q^2$. At $s=2$ this already gives $r^2/6912$ for $r\ge6$.
+
+\paragraph{Why retaining only the quadratic coordinates can fail.}
+For $x\in\{-1,1\}^2$, use the eight signed permutations $a$ of $(3,4)$
+and put $y=8+a\cdot x$. On each graph take the four positive weights
+$(8-a\cdot x)/32$. Their sum is one. In the resulting matrix $X$,
+the first moments of $x$ equal $-a/8$, while the second moment block
+of $(x,y)$ always equals $\operatorname{diag}(1,1,39)$. Indeed
+$\E xx^{\mathsf T}=I$, $\E xy=0$ and $\E y^2=64-25$.
+On each individual graph the retained block determines all first
+moments by multiplication by $(-a,1)^{\mathsf T}/8$. Even so, deleting
+the first moments creates eight distinct preimages at a single point
+in six dimensions. The example concerns this particular coordinate
+deletion on a signed grid.
+
+\section{A quantitative bound in dimension six}\label{sec:six}
+
+We improve the constant in two steps. Graphs that cross the boundary
+of the grid can still contain enough points. Moreover, a piercing point
+that serves several graphs before projection belongs to a much smaller
+flat. The two observations allow a threshold of two thirds.
+
+Let $q=2k+1$ be odd, $W=\{-k,\ldots,k\}^2$, $u=q^2$ and $L\ge1$ an
+integer. Use $P_0=W\times[L]$ and labels $h=(a,b)\in W\times[L]$.
+Only the part
+\[
+ D_h=\{x\in W:0\le b+a\cdot x<L\}
+\]
+of each graph is present. Write $I=\sum_h |D_h|$. For each $h$ retain
+the hulls $C(h,S)$ with $S\subseteq D_h$ and $3|S|\ge2u$.
+These hulls are heavy whenever $3L\le2r$.
+
+\begin{lemma}\label{lem:weighted}
+There is an integer projection to $\R^6$ for which every piercing
+set $N$ of the projected hulls satisfies
+\[
+ 3I\le 2u^2 L+6u|N|.
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:projection} to the flats of the lifted graphs and
+also to the flats spanned by the lifts of all nonempty pairwise graph
+intersections. The former have dimension at most five. Two distinct
+graphs intersect in at most a line, whose lift is parametrized by
+polynomials of degree at most two in one variable. Its affine span
+therefore has dimension at most two.
+
+For each pierced hull choose an original point $X$ in that hull whose
+image belongs to $N$. Keep the distinct chosen points in a set $M$.
+Use $L_X,T_X$ from Lemma~\ref{lem:marks} with the current labels and
+box. Charge $c_X=1$ if $|L_X|=1$, and $c_X=3$ otherwise.
+In the latter case all positive support points lie on two distinct
+graphs. Thus $X$ belongs to one of the intersection flats of
+codimension at least four in the count~\eqref{eq:capacity}.
+The charge three suffices. In particular $\sum_{X\in M} c_X\le6|N|$.
+
+For label $h$ charge $X$ the amount $w(X,h)=\min\{u,3|T_X|\}$ if
+$h\in L_X$, and zero otherwise. We claim
+\[
+ 3|D_h|\le 2u+\sum_{X\in M} w(X,h).
+\]
+If one term equals $u$, this follows from $|D_h|\le u$. Otherwise
+the terms count three times the number of marks, with repetitions.
+The unmarked part of $D_h$ cannot contain a qualifying subset.
+This also covers graphs with too few points to supply a hull.
+Finally $\sum_h w(X,h)\le c_X u$, by the cap for a single label
+and the product bound $|L_X||T_X|\le u$ for several labels.
+Sum the claim over the $uL$ labels.
+\end{proof}
+
+\begin{lemma}\label{lem:loss}
+The number of retained incidences satisfies
+$I\ge u^2(L-5u/54)$.
+\end{lemma}
+\begin{proof}
+For fixed $a,x$, exactly $(L-|a\cdot x|)_+$ intercepts are retained,
+where $v_+=\max(v,0)$. It suffices to show
+$\E|a\cdot x|\le 5u/54$ for independent uniform $a,x\in W$.
+
+Divide $[-1/2,1/2]$ into $q$ equal intervals and round each of four
+independent uniform variables to the midpoint of its interval.
+The rounded coordinates are distributed as $(a,x)/q$.
+Conditional on the four interval indices the variables are independent.
+Hence the rounded dot product is the conditional mean of the continuous
+one. Taking absolute values and averaging can only decrease the result.
+
+For independent uniform $U_1,\ldots,U_4$ on $[0,1]$, averaging the
+signs of the original coordinates gives the continuous mean
+$\frac14\E\max(U_1U_2,U_3U_4)$. Indeed
+$(|v+w|+|v-w|)/2=\max(|v|,|w|)$. Split the unit cube according
+to which coordinate is largest. If that value is $z$, scale the
+other three coordinates by $z$ to obtain
+\begin{align*}
+ \E\max(U_1U_2,U_3U_4)
+ &=4\int_0^1 z^5\,dz\int_{[0,1]^3}\max(v,wt)\,dv\,dw\,dt\\
+ &=\frac23\int_{[0,1]^2}\frac{1+w^2t^2}{2}\,dw\,dt
+ =\frac{10}{27}.
+\end{align*}
+Multiplication by $q^2/4$ gives the asserted estimate.
+\end{proof}
+
+Combining the two lemmas gives
+\begin{equation}\label{eq:finite}
+ |N|\ge \frac{uL}{6}-\frac{5u^2}{108}
+       =\frac{3L^2}{20}-\frac5{108}\left(u-\frac95 L\right)^2 .
+\end{equation}
+Set $L=\lfloor 2r/3\rfloor$ and $v=9L/5$. Choose $q$ odd with
+$(q-1)^2\le v<(q+1)^2$. Then $|u-v|\le 2\sqrt v+1$, so
+$(u-v)^2\le 6v+3$. The square term costs at most $L/2+5/36$,
+and replacing $2r/3$ by $L$ in the leading term costs at most $r/5$.
+Together these losses are at most $r$ for $r\ge2$.
+This completes Theorem~\ref{thm:main}. All the flats used here
+are indexed by single labels and pairs, so the polynomial height
+bound still applies.
+
+\section{Piercing with a fractional budget}\label{sec:fractional}
+
+A fractional piercing of a finite family assigns nonnegative weights
+to finitely many points and gives each set total weight at least one.
+Write $\tau^*$ for the minimum total weight. This is a finite linear
+program after retaining one point of each realized incidence pattern.
+Giving every input point weight $R/|P|$ covers every set heavy at
+$r=R$. The construction therefore gives families with
+$\tau^*\le R$ and $\tau=\Omega_s(R^{\aaS})$, hence a gap of order
+at least $R^{\aaS-1}$. This is the same transfer as in
+\citet[Section 1.2]{bbz}. The finite size of the examples gives more
+information when the family size is also constrained.
+
+For positive integers $n,m$ and real $R\ge1$, let $T_d(n,m,R)$ be
+the largest $\tau$ among families of at most $m$ nonempty compact
+convex sets admitting a fractional piercing of mass at most $R$
+on at most $n$ points. Allow $n=\infty$ to remove the support limit.
+The integral piercing points remain unrestricted.
+
+\begin{theorem}\label{thm:resources}
+For $s\ge1$, $d=\dd$ and $\aaS=(s+2)/2$, there are positive constants
+$c_s,C$ such that
+\begin{align*}
+ c_s\min\{n,\,R\log(1+m/R),\,R^{\aaS}\}
+ &\le T_d(n,m,R)\\
+ &\le C\min\{n,\,R\log(1+m/R)\}.
+\end{align*}
+The bounds agree in order if $n\le R^{\aaS}$ or
+$m\le R\exp(R^{s/2})$. In particular, for $R\le m\le R e^R$,
+\[
+ T_6(\infty,m,R)=\Theta\big(R(1+\log(m/R))\big).
+\]
+\end{theorem}
+
+\begin{proof}
+The upper bound is the usual greedy covering argument
+\citep[see also][]{lovaszcover}. We may use the support or take one
+point per set. With $a$ uncovered sets, summing their fractional
+constraints gives a point meeting at least $a/R$ of them. Thus in
+$\lceil R\rceil$ choices we can halve their number. Stop when at
+most $\lceil R\rceil$ sets remain and pierce them individually.
+For $m\le R$ use the trivial bound $m$. These estimates give the
+claimed logarithm for all ratios.
+
+For the lower bound let $b=2(s+1)$ and set
+\[
+ B=\min\{n/R,\,\log_4(m/R),\,(R/b)^{s/2}\}.
+\]
+If $B<1$, use $\lfloor\min(n,m,R)\rfloor$ disjoint singleton sets.
+Indeed, then $n<R$, $m<4R$ or $R<b$, and the desired minimum is
+$O_s(\min(n,m,R))$.
+
+Otherwise put $q=\lfloor B^{1/s}\rfloor$ and $u=q^s$, so that
+$B/2^s\le u\le B$. Place $\ell=\lfloor R/(bq^2)\rfloor$ translated
+copies of Proposition~\ref{prop:grid} in disjoint balls, including their
+fractional supports. Their total mass is at most $R$. They use at most
+$\ell(s+1)q^2u\le Ru\le n$ support points and
+$\ell q^2u2^u\le R4^u\le m$ sets. Since $\ell\ge R/(2bq^2)$ and
+no point meets two copies, they require at least
+\[
+ \ell\,\frac{q^2u}{2d}\ge\frac{Ru}{4bd}
+\]
+points. Here $m/R\ge4$, so $RB$ is comparable to the desired minimum
+with constants depending only on $s$. This proves the lower bound.
+The two stated regimes follow by comparing the third term with the
+first two.
+\end{proof}
+
+\section{A necessary condition for exact piercing numbers}
+
+For $p\ge h\ge d+1$, write $\HD_d(p,h)$ for the largest piercing
+number of a finite family of at least $p$ nonempty compact convex sets
+in $\R^d$ in which every $p$ members include $h$ with a common point.
+The following consequence uses the standard incidence transfer
+\citep{bbz,kellerexact}.
+
+\begin{corollary}\label{cor:hd}
+For $d=\dd$ we have $\HD_d(p,h)=\Omega_s((p/h)^{\aaS})$.
+If $\HD_d(p,h)=p-h+1$, then $h=\Omega_s(p^{1-1/\aaS})$.
+In dimension six this equality requires
+\[
+ h\ \ge\ (1/\sqrt{15}-o(1))\sqrt p
+ \qquad (p\longrightarrow\infty).
+\]
+\end{corollary}
+\begin{proof}
+Use a finite family of heavy hulls with $r=p/h$. Among any $p$ members,
+the average number containing an input point is at least $p/r=h$.
+If needed, add distinct large closed balls containing the input to
+reach $p$ members. The lower bounds now follow from
+Theorem~\ref{thm:main}, using $\HD_d(p,h)\ge1$ for bounded $p/h$.
+In six dimensions exactness gives $(p/h)^2/15-p/h\le p$ for $p/h\ge2$,
+hence $p/h\le(15+\sqrt{225+60p})/2$. The remaining range already
+satisfies the conclusion.
+\end{proof}
+
+This is only a necessary condition. \citet{kellerexact} studies
+the relation between the whole exact range and weak nets. Related
+public notes \citep{notes} consider the threshold and the excess
+over $p-h+1$. Our use of the lower bound needs only the averaging
+argument above. For fixed $h$ one should also compare the different
+construction of \citet{kellerlower}, which gives, for example,
+$\HD_d(p,d+1)\ge p^{d-o(1)}$. Such a bound does not by itself
+supply a hard family with the prescribed heavy input.
+
+\section{Verification and scope}
+
+The accompanying Lean development proves the general lower bound
+and its six-dimensional quadratic specialization directly over real
+coordinates. It uses a finite version of the rank argument. A
+minimal relation among rows that remain dependent under perturbation
+annihilates the first variation at a common zero. This replaces the
+bordered minor calculation. A convex closure argument gives the
+support property of Lemma~\ref{lem:marks}. No theorem about generic
+projections or previous weak-net lower bounds is assumed.
+
+Lean also proves $f_6(r)\ge r^2/15-r$ for every real $r\ge2$.
+It uses the finite calculation in the appendix in place of the integral.
+To represent the centred grid with nonnegative labels, set
+$x'=x+k\mathbf1$, $a'=a+k\mathbf1$ and
+\[
+ y'=y+k\textstyle\sum_i x'_i+2k^2,\qquad
+ b'=b+4k^2-k\textstyle\sum_i a'_i .
+\]
+Then $y'=b'+a'\cdot x'$. Each vertical interval is translated together
+with its graph points. This change also preserves the coordinate
+encoding of Lemma~\ref{lem:marks}. The explicit height estimate for the
+projection and the asymptotic applications are paper results.
+The verification guide lists the precise interfaces and independent tests.
+
+\paragraph{Research disclosure.}
+OpenAI Codex assisted in developing and checking the arguments,
+searching the literature, preparing the text, and writing the Lean
+and Python files. The manuscript is a preprint. The formal and
+computational checks have the scope described above.
+
+\appendix
+\section{Finite verification of the boundary loss}
+
+Here is a second proof of Lemma~\ref{lem:loss} using only finite sums.
+Write $q=2k+1$ as before, and fix $a>0$ and real $t$. Then
+\begin{equation}\label{eq:row}
+ 4a\sum_{x=-k}^{k}|ax+t|\le a^2q^2+4t^2 .
+\end{equation}
+If $|t|\ge ak$, the sum is $q|t|$, and the difference is a square.
+This includes $k=0$. Otherwise, removing the two endpoints reduces
+the sum by $2ak$. Since $q^2-(q-2)^2=8k$, the bound follows by induction.
+
+Put $B(a,b)=\sum_{x,y=-k}^k |ax+by|$. Substituting $t=by$
+in~\eqref{eq:row} and summing over $y$ gives
+\[
+ 12aB(a,b)\le 3a^2q^3+q(q^2-1)b^2 .
+\]
+For a positive integer $j$, consider the slopes with
+$\max(|a|,|b|)=j$. The function $B$ is invariant under sign changes
+and interchange of its two arguments. Assign the corners to the
+vertical sides of this square. The sum over the boundary is
+\[
+ S_j=2\sum_{b=-j}^{j}B(j,b)+2\sum_{b=1-j}^{j-1}B(j,b).
+\]
+There are $8j$ terms and the corresponding sum of $b^2$,
+including multiplicities, is $(8j^3+4j)/3$. Consequently
+\[
+ 108S_j\le 6q(40q^2-4)j^2+12q(q^2-1).
+\]
+The central slope contributes zero. Summing over $1\le j\le k$ yields
+\[
+ 108\sum_{a,b=-k}^k B(a,b)\le
+ q^2(40q^2-4)k(k+1)+12q(q^2-1)k\le 10q^6.
+\]
+For the last inequality, subtraction from $10q^6$ leaves
+$80k^4+208k^3+212k^2+84k+10$. Dividing by $108q^4$ gives the
+mean bound $5q^2/54$, as required.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem[Bhore et~al.(2026)]{bbz}
+Sujoy Bhore, Reilly Browne, and Da Wei Zheng.
+\href{https://arxiv.org/abs/2610.40982v3}{Strong lower bounds for weak epsilon-nets}.
+arXiv:2610.40982v3, 2026.
+
+\bibitem[Dugongue(2026)]{notes}
+Dugongue.
+\href{https://github.com/Dugongue/MathProofs/blob/main/PiercingAndExchange/ExactThreshold.md}{The exact Hadwiger--Debrunner threshold and the inverse weak-net function}
+and
+\href{https://github.com/Dugongue/MathProofs/blob/main/AtlasExactQuestions/Transition.md}{The piercing excess from weak nets up to a small change of parameter}.
+Public notes in \emph{MathProofs}, accessed December 31, 2026.
+
+\bibitem[Ichiki(2018)]{ichiki}
+Shunsuke Ichiki.
+\href{https://arxiv.org/abs/1607.03220v3}{Generic linear perturbations}.
+arXiv:1607.03220v3, 2018.
+
+\bibitem[Keller(2026a)]{kellerlower}
+Chaya Keller.
+\href{https://arxiv.org/abs/2611.29166}{Improved lower bound on the Hadwiger--Debrunner numbers}.
+arXiv:2611.29166, 2026a.
+
+\bibitem[Keller(2026b)]{kellerexact}
+Chaya Keller.
+\href{https://arxiv.org/abs/2611.40068v2}{On exact Hadwiger--Debrunner numbers}.
+arXiv:2611.40068v2, 2026b.
+
+\bibitem[Lov\'asz(1975)]{lovaszcover}
+L\'aszl\'o Lov\'asz.
+\href{https://doi.org/10.1016/0012-365X(75)90058-8}{On the ratio of optimal integral and fractional covers}.
+\emph{Discrete Mathematics}, 13:383--390, 1975.
+
+\bibitem[Mather(1973)]{mather}
+John N. Mather.
+\href{https://doi.org/10.2307/1970783}{Generic projections}.
+\emph{Annals of Mathematics}, 98:226--245, 1973.
+
+\bibitem[Rubin(2023)]{rubin}
+Natan Rubin.
+\href{https://arxiv.org/abs/2104.12654v2}{Stronger bounds for weak epsilon-nets in higher dimensions}.
+arXiv:2104.12654v2, 2023.
+
+\end{thebibliography}
+\end{document}
